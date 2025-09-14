@@ -36,7 +36,7 @@ rf_model = RandomForestRegressor(n_estimators=100, random_state=42, n_jobs=-1) #
 # Fit the model 
 rf_model.fit(X_train, y_train)
 
-print("\nRandom Forest Regressor model trained and fitted (n_estimators=100).")
+print("\nRandom Forest Regressor model trained and fitted (n_estimators=100)")
 print(datetime.datetime.now())
 
 
