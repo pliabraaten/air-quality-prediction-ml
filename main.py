@@ -457,7 +457,7 @@ print(datetime.datetime.now())
 gb_reg2_RandSearch_best_params = gb_RandSearch.best_params_
 
 # Change min_samples_leaf
-gb_reg2_RandSearch_best_params['mmin_samples_leaf'] = 3  # Regularized from 2
+gb_reg2_RandSearch_best_params['min_samples_leaf'] = 3  # Regularized from 2
 
 # Print updated, regularized parameters
 print("Regularized 2 RSCV Gradient Boosting Parameters", gb_reg2_RandSearch_best_params)
@@ -508,6 +508,4 @@ print(f"\nRandomized Search CV Gradient Boosting: RMSE={rscv_gb_rmse:.2f}, R2={r
 print(f"Randomized Search CV Gradient Boosting Regularization 1: RMSE={rscv_gb_reg1_rmse:.2f}, R2={rscv_gb_reg1_r2:.4f}")
 print(f"Randomized Search CV Gradient Boosting Regularization 2: RMSE={rscv_gb_reg2_rmse:.2f}, R2={rscv_gb_reg2_r2:.4f}")
 
-
-print("\n")
 print(datetime.datetime.now()) 
