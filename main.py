@@ -61,27 +61,6 @@ rf_rmse = np.sqrt(rf_mse)  # Square root of MSE
 rf_r2 = r2_score(y_test, y_pred_rf)  # R^2
 
 
-
-# -- GRADIENT BOOSTING --
-print('\n-- Gradient Boosting Regression Model --')
-
-# Create the Gradient Boosting Regressor
-gb_model = GradientBoostingRegressor(n_estimators=100, learning_rate=0.1, max_depth=3, random_state=42)
-
-# Fit the model
-gb_model.fit(X_train, y_train)
-print("Gradient Boosting Regressor trained and fitted (n_estimators=100, learning_rate=0.1, max_depth=3)")
-
-# Prediction
-y_pred_gb = gb_model.predict(X_test)
-
-# Evaluation Metrics: Root Mean Squared Error (RMSE) & R-squared (R2)
-gb_mse = mean_squared_error(y_test, y_pred_gb)
-gb_rmse = np.sqrt(gb_mse)
-gb_r2 = r2_score(y_test, y_pred_gb)
-
-
-
 # -- OPTIMIZING RANDOM FOREST --
 
 # GRID SEARCH CROSS VALIDATION OPTIMIZATION
@@ -107,7 +86,7 @@ print(datetime.datetime.now())
 # Print the best parameters found
 print("\nBest Grid Search CV Random Forest parameters found: ", rf_GridSearch.best_params_)
 print(datetime.datetime.now())
-## Best parameters found:  {'max_depth': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'n_estimators': 50}
+## Best Grid Search CV Random Forest parameters found:  {'max_depth': None, 'min_samples_leaf': 2, 'min_samples_split': 4, 'n_estimators': 100}
 
 # Run predictions
 tuned_rf_GSCV = rf_GridSearch.best_estimator_
@@ -142,7 +121,7 @@ print(datetime.datetime.now())
 # Print the best parameters found
 print("\nBest Randomized Search CV Random Forest parameters found: ", rf_RandSearch.best_params_)
 print(datetime.datetime.now())
-## Best parameters found:  {'n_estimators': 90, 'min_samples_split': 3, 'min_samples_leaf': 2, 'max_depth': 10}
+## Best Randomized Search CV Random Forest parameters found:  {'n_estimators': 75, 'min_samples_split': 4, 'min_samples_leaf': 2, 'max_depth': 15}
 
 # Run predictions
 tuned_rf_rscv = rf_RandSearch.best_estimator_
@@ -152,6 +131,155 @@ ytestHat_rscv = tuned_rf_rscv.predict(X_test)  # y test hat = predicted output v
 rscv_mse = mean_squared_error(y_test, ytestHat_rscv)  # MSE
 rscv_rmse = np.sqrt(rscv_mse)  # Square root of MSE
 rscv_r2 = r2_score(y_test, ytestHat_rscv)  # R^2
+
+
+# -- REGULARIZING RANDOM FOREST MODEL --
+
+# GRID SEARCHCV RANDOM FOREST REGULARIZATION 1
+print('\n-- Regularizing Grid SearchCV Random Forest --')
+
+# GSCV RANDOM FOREST REGULARIZATION MODEL 1
+# Create copy
+GSCV_rf_reg1_best_params = rf_GridSearch.best_params_
+
+# Reduce tree depth
+GSCV_rf_reg1_best_params['max_depth'] = 5  # Regularized from max_depth: None
+
+# Print updated, regularized parameters
+print("Regularized 1 GSCV Random Forest Parameters", GSCV_rf_reg1_best_params)
+
+# Create new GSCV model with regularized parameters
+rf_GridSearch_reg1 = RandomForestRegressor(**GSCV_rf_reg1_best_params)
+
+# Print all parameters
+print("Regularized 1 GCSV Random Forest Model (all) Parameters", rf_GridSearch_reg1.get_params())
+
+# Fit to training data
+rf_GridSearch_reg1.fit(X_train, y_train)
+
+# Run predictions
+ytestHat_GSCV_rf_reg1 = rf_GridSearch_reg1.predict(X_test)  # y test hat = predicted output values
+
+# Score Evaluation Metrics: Root Mean Squared Error (RMSE) & R-squared (R2)
+GSCV_rf_reg1_mse = mean_squared_error(y_test, ytestHat_GSCV_rf_reg1)  # MSE
+GSCV_rf_reg1_rmse = np.sqrt(GSCV_rf_reg1_mse)  # Square root of MSE
+GSCV_rf_reg1_r2 = r2_score(y_test, ytestHat_GSCV_rf_reg1)  # R^2
+print(datetime.datetime.now()) 
+
+
+# GSCV RANDOM FOREST REGULARIZATION MODEL 2
+# Create copy
+GSCV_rf_reg2_best_params = rf_GridSearch.best_params_
+
+# Change min_samples_leaf
+GSCV_rf_reg2_best_params['min_samples_leaf'] = 3  # Regularized from min_samples_leaf: 2
+
+# Print updated, regularized parameters
+print("Regularized 2 GSCV Random Forest Parameters", GSCV_rf_reg2_best_params)
+
+# Create new GSCV model with regularized parameters
+rf_GridSearch_reg2 = RandomForestRegressor(**GSCV_rf_reg2_best_params)
+
+# Print all parameters
+print("Regularized 2 GCSV Random Forest Model (all) Parameters", rf_GridSearch_reg2.get_params())
+
+# Fit to training data
+rf_GridSearch_reg2.fit(X_train, y_train)
+
+# Run predictions
+ytestHat_GSCV_rf_reg2 = rf_GridSearch_reg2.predict(X_test)  # y test hat = predicted output values
+
+# Score Evaluation Metrics: Root Mean Squared Error (RMSE) & R-squared (R2)
+GSCV_rf_reg2_mse = mean_squared_error(y_test, ytestHat_GSCV_rf_reg2)  # MSE
+GSCV_rf_reg2_rmse = np.sqrt(GSCV_rf_reg2_mse)  # Square root of MSE
+GSCV_rf_reg2_r2 = r2_score(y_test, ytestHat_GSCV_rf_reg2)  # R^2
+print(datetime.datetime.now()) 
+
+
+
+# RANDOMIZED SEARCH CV REGULARIZATION 1
+print('\n-- Regularizing Randomized Search CV Random Forest --')
+
+# RSCV RANDOM FOREST REGULARIZATION MODEL 1
+# Create copy
+rf_reg1_RandSearch_best_params = rf_RandSearch.best_params_
+
+# Change tree depth
+rf_reg1_RandSearch_best_params['max_depth'] = 10  # Regularized from 15
+
+# Print updated, regularized parameters
+print("Regularized 1 RSCV Random Forest Parameters", rf_reg1_RandSearch_best_params)
+
+# Create new RSCV model with regularized parameters
+rf_RandSearch_reg1 = RandomForestRegressor(**rf_reg1_RandSearch_best_params)
+
+# Print all parameters
+print("Regularized 1 RSCV Random Forest Model (all) Parameters", rf_RandSearch_reg1.get_params())
+
+# Fit to training data
+rf_RandSearch_reg1.fit(X_train, y_train)
+
+# Run predictions
+ytestHat_rscv_rf_reg1 = rf_RandSearch_reg1.predict(X_test)  # y test hat = predicted output values
+
+# Score Evaluation Metrics: Root Mean Squared Error (RMSE) & R-squared (R2)
+rscv_rf_reg1_mse = mean_squared_error(y_test, ytestHat_rscv_rf_reg1)  # MSE
+rscv_rf_reg1_rmse = np.sqrt(rscv_rf_reg1_mse)  # Square root of MSE
+rscv_rf_reg1_r2 = r2_score(y_test, ytestHat_rscv_rf_reg1)  # R^2
+print(datetime.datetime.now()) 
+
+
+# RSCV RANDOM FOREST REGULARIZATION MODEL 2
+# Create copy
+rf_reg2_RandSearch_best_params = rf_RandSearch.best_params_
+
+# Change min_samples_leaf
+rf_reg2_RandSearch_best_params['min_samples_leaf'] = 3  # Regularized from 2
+
+# Print updated, regularized parameters
+print("Regularized 2 RSCV Random Forest Parameters", rf_reg2_RandSearch_best_params)
+
+# Create new RSCV model with regularized parameters
+rf_RandSearch_reg2 = RandomForestRegressor(**rf_reg2_RandSearch_best_params)
+
+# Print all parameters
+print("Regularized 2 RSCV Random Forest Model (all) Parameters", rf_RandSearch_reg2.get_params())
+
+# Fit to training data
+rf_RandSearch_reg2.fit(X_train, y_train)
+
+# Run predictions
+ytestHat_rscv_rf_reg2 = rf_RandSearch_reg2.predict(X_test)  # y test hat = predicted output values
+
+# Score Evaluation Metrics: Root Mean Squared Error (RMSE) & R-squared (R2)
+rscv_rf_reg2_mse = mean_squared_error(y_test, ytestHat_rscv_rf_reg2)  # MSE
+rscv_rf_reg2_rmse = np.sqrt(rscv_rf_reg2_mse)  # Square root of MSE
+rscv_rf_reg2_r2 = r2_score(y_test, ytestHat_rscv_rf_reg2)  # R^2
+print(datetime.datetime.now()) 
+
+
+
+# -------------------------
+
+
+
+# -- GRADIENT BOOSTING --
+print('\n-- Gradient Boosting Regression Model --')
+
+# Create the Gradient Boosting Regressor
+gb_model = GradientBoostingRegressor(n_estimators=100, learning_rate=0.1, max_depth=3, random_state=42)
+
+# Fit the model
+gb_model.fit(X_train, y_train)
+print("Gradient Boosting Regressor trained and fitted (n_estimators=100, learning_rate=0.1, max_depth=3)")
+
+# Prediction
+y_pred_gb = gb_model.predict(X_test)
+
+# Evaluation Metrics: Root Mean Squared Error (RMSE) & R-squared (R2)
+gb_mse = mean_squared_error(y_test, y_pred_gb)
+gb_rmse = np.sqrt(gb_mse)
+gb_r2 = r2_score(y_test, y_pred_gb)
 
 
 
@@ -214,7 +342,6 @@ print(datetime.datetime.now())
 # Print the best parameters found
 print("\nBest Randomized SearchCV Graident Boosting parameters found: ", gb_RandSearch.best_params_)
 print(datetime.datetime.now())
-## Best parameters found:  {'n_estimators': 90, 'min_samples_split': 3, 'min_samples_leaf': 2, 'max_depth': 10}
 
 # Run predictions
 tuned_gb_rscv = gb_RandSearch.best_estimator_
@@ -227,19 +354,161 @@ rscv_gb_r2 = r2_score(y_test, ytestHat_gb_rscv)  # R^2
 
 
 
+# -- REGULARIZING GRADIENT BOOSTING MODEL --
 
+# GRID SEARCHCV GRADIENT BOOSTING REGULARIZATION 1
+print('\n-- Regularizing Grid SearchCV Gradient Boosting --')
+
+# GSCV GRADIENT BOOSTING REGULARIZATION MODEL 1
+# Create copy
+GSCV_gb_reg1_best_params = gb_GridSearch.best_params_
+
+# Change tree depth
+GSCV_gb_reg1_best_params['max_depth'] = 10  # Regularized from max_depth: 5
+
+# Print updated, regularized parameters
+print("Regularized 1 GSCV Gradient Boosting Parameters", GSCV_gb_reg1_best_params)
+
+# Create new GSCV model with regularized parameters
+gb_GridSearch_reg1 = RandomForestRegressor(**GSCV_gb_reg1_best_params)
+
+# Print all parameters
+print("Regularized 1 GCSV Gradient Boosting Model (all) Parameters", gb_GridSearch_reg1.get_params())
+
+# Fit to training data
+gb_GridSearch_reg1.fit(X_train, y_train)
+
+# Run predictions
+ytestHat_GSCV_gb_reg1 = gb_GridSearch_reg1.predict(X_test)  # y test hat = predicted output values
+
+# Score Evaluation Metrics: Root Mean Squared Error (RMSE) & R-squared (R2)
+GSCV_gb_reg1_mse = mean_squared_error(y_test, ytestHat_GSCV_gb_reg1)  # MSE
+GSCV_gb_reg1_rmse = np.sqrt(GSCV_gb_reg1_mse)  # Square root of MSE
+GSCV_gb_reg1_r2 = r2_score(y_test, ytestHat_GSCV_gb_reg1)  # R^2
+print(datetime.datetime.now()) 
+
+
+# GSCV GRADIENT BOOSTING REGULARIZATION MODEL 2
+# Create copy
+GSCV_gb_reg2_best_params = gb_GridSearch.best_params_
+
+# Change min_samples_leaf
+GSCV_gb_reg2_best_params['min_samples_leaf'] = 3  # Regularized from min_samples_leaf: 5
+
+# Print updated, regularized parameters
+print("Regularized 2 GSCV Gradient Boosting Parameters", GSCV_gb_reg2_best_params)
+
+# Create new GSCV model with regularized parameters
+gb_GridSearch_reg2 = RandomForestRegressor(**GSCV_gb_reg2_best_params)
+
+# Print all parameters
+print("Regularized 2 GCSV Gradient Boosting Model (all) Parameters", gb_GridSearch_reg2.get_params())
+
+# Fit to training data
+gb_GridSearch_reg2.fit(X_train, y_train)
+
+# Run predictions
+ytestHat_GSCV_gb_reg2 = gb_GridSearch_reg2.predict(X_test)  # y test hat = predicted output values
+
+# Score Evaluation Metrics: Root Mean Squared Error (RMSE) & R-squared (R2)
+GSCV_gb_reg2_mse = mean_squared_error(y_test, ytestHat_GSCV_gb_reg2)  # MSE
+GSCV_gb_reg2_rmse = np.sqrt(GSCV_gb_reg2_mse)  # Square root of MSE
+GSCV_gb_reg2_r2 = r2_score(y_test, ytestHat_GSCV_gb_reg2)  # R^2
+print(datetime.datetime.now()) 
+
+
+# RANDOMIZED SEARCH CV GRADIENT BOOSTING REGULARIZATION 1
+print('\n-- Regularizing Randomized Search CV Gradient Boosting --')
+
+# Print optimized best parameters
+print("Optimized Randomized Search CV Gradient Boosting Best Parameters: ", gb_RandSearch.best_params_)
+
+# RSCV GRADIENT BOOSTING REGULARIZATION MODEL 1
+# Create copy
+gb_reg1_RandSearch_best_params = gb_RandSearch.best_params_
+
+# Change tree depth
+gb_reg1_RandSearch_best_params['max_depth'] = 10  # Regularized from 5
+
+# Print updated, regularized parameters
+print("Regularized 1 RSCV Gradient Boosting Parameters", gb_reg1_RandSearch_best_params)
+
+# Create new RSCV model with regularized parameters
+gb_RandSearch_reg1 = GradientBoostingRegressor(**gb_reg1_RandSearch_best_params)
+
+# Print all parameters
+print("Regularized 1 RSCV Gradient Boosting Model (all) Parameters", gb_RandSearch_reg1.get_params())
+
+# Fit to training data
+gb_RandSearch_reg1.fit(X_train, y_train)
+
+# Run predictions
+ytestHat_rscv_gb_reg1 = gb_RandSearch_reg1.predict(X_test)  # y test hat = predicted output values
+
+# Score Evaluation Metrics: Root Mean Squared Error (RMSE) & R-squared (R2)
+rscv_gb_reg1_mse = mean_squared_error(y_test, ytestHat_rscv_gb_reg1)  # MSE
+rscv_gb_reg1_rmse = np.sqrt(rscv_gb_reg1_mse)  # Square root of MSE
+rscv_gb_reg1_r2 = r2_score(y_test, ytestHat_rscv_gb_reg1)  # R^2
+print(datetime.datetime.now()) 
+
+
+# RSCV GRADIENT BOOSTING REGULARIZATION MODEL 2
+# Create copy
+gb_reg2_RandSearch_best_params = gb_RandSearch.best_params_
+
+# Change min_samples_leaf
+gb_reg2_RandSearch_best_params['mmin_samples_leaf'] = 3  # Regularized from 2
+
+# Print updated, regularized parameters
+print("Regularized 2 RSCV Gradient Boosting Parameters", gb_reg2_RandSearch_best_params)
+
+# Create new RSCV model with regularized parameters
+gb_RandSearch_reg2 = GradientBoostingRegressor(**gb_reg2_RandSearch_best_params)
+
+# Print all parameters
+print("Regularized 2 RSCV Gradient Boosting Model (all) Parameters", gb_RandSearch_reg2.get_params())
+
+# Fit to training data
+gb_RandSearch_reg2.fit(X_train, y_train)
+
+# Run predictions
+ytestHat_rscv_gb_reg2 = gb_RandSearch_reg2.predict(X_test)  # y test hat = predicted output values
+
+# Score Evaluation Metrics: Root Mean Squared Error (RMSE) & R-squared (R2)
+rscv_gb_reg2_mse = mean_squared_error(y_test, ytestHat_rscv_gb_reg2)  # MSE
+rscv_gb_reg2_rmse = np.sqrt(rscv_gb_reg2_mse)  # Square root of MSE
+rscv_gb_reg2_r2 = r2_score(y_test, ytestHat_rscv_gb_reg2)  # R^2
+print(datetime.datetime.now()) 
+
+
+
+# -----------------------
 
 # # -- EVALUATION METRICS
 print("\n-- Evaluation metrics: --")
 
 print(f"Random Forest metrics before optimization: RMSE={rf_rmse:.2f}, R2={rf_r2:.4f}")
 
-print(f"Grid Search CV Random Forest: RMSE={GSCV_rmse:.2f}, R2={GSCV_r2:.4f}")
-print(f"Randomized Search CV Random Forest: RMSE={rscv_rmse:.2f}, R2={rscv_r2:.4f}")
+print(f"\nGrid Search CV Random Forest: RMSE={GSCV_rmse:.2f}, R2={GSCV_r2:.4f}")
+print(f"Grid SearchCV Random Forest Regularization 1: RMSE={GSCV_rf_reg1_rmse:.2f}, R2={GSCV_rf_reg1_r2:.4f}")
+print(f"Grid SearchCV Random Forest Regularization 2: RMSE={GSCV_rf_reg2_rmse:.2f}, R2={GSCV_rf_reg2_r2:.4f}")
+
+print(f"\nRandomized Search CV Random Forest: RMSE={rscv_rmse:.2f}, R2={rscv_r2:.4f}")
+print(f"Randomized Search CV Random Forest Regularization 1: RMSE={rscv_rf_reg1_rmse:.2f}, R2={rscv_rf_reg1_r2:.4f}")
+print(f"Randomized Search CV Random Forest Regularization 2: RMSE={rscv_rf_reg2_rmse:.2f}, R2={rscv_rf_reg2_r2:.4f}")
+
 
 print(f"\nGradient Boosting metrics before optimization: RMSE={gb_rmse:.2f}, R2={gb_r2:.4f}")
 
-print(f"Grid Search CV Gradient Boosting: RMSE={GSCV_gb_rmse:.2f}, R2={GSCV_gb_r2:.4f}")
-print(f"Randomized Search CV Gradient Boosting: RMSE={rscv_gb_rmse:.2f}, R2={rscv_gb_r2:.4f}")
+print(f"\nGrid Search CV Gradient Boosting: RMSE={GSCV_gb_rmse:.2f}, R2={GSCV_gb_r2:.4f}")
+print(f"Grid SearchCV Gradient Boosting Regularization 1: RMSE={GSCV_gb_reg1_rmse:.2f}, R2={GSCV_gb_reg1_r2:.4f}")
+print(f"Grid SearchCV Gradient Boosting Regularization 2: RMSE={GSCV_gb_reg2_rmse:.2f}, R2={GSCV_gb_reg2_r2:.4f}")
 
+print(f"\nRandomized Search CV Gradient Boosting: RMSE={rscv_gb_rmse:.2f}, R2={rscv_gb_r2:.4f}")
+print(f"Randomized Search CV Gradient Boosting Regularization 1: RMSE={rscv_gb_reg1_rmse:.2f}, R2={rscv_gb_reg1_r2:.4f}")
+print(f"Randomized Search CV Gradient Boosting Regularization 2: RMSE={rscv_gb_reg2_rmse:.2f}, R2={rscv_gb_reg2_r2:.4f}")
+
+
+
+print("\n")
 print(datetime.datetime.now()) 
