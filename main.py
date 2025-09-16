@@ -364,7 +364,7 @@ print('\n-- Regularizing Grid SearchCV Gradient Boosting --')
 GSCV_gb_reg1_best_params = gb_GridSearch.best_params_
 
 # Change tree depth
-GSCV_gb_reg1_best_params['max_depth'] = 10  # Regularized from max_depth: 5
+GSCV_gb_reg1_best_params['max_depth'] = 4  # Regularized from max_depth: 5
 
 # Print updated, regularized parameters
 print("Regularized 1 GSCV Gradient Boosting Parameters", GSCV_gb_reg1_best_params)
@@ -393,7 +393,7 @@ print(datetime.datetime.now())
 GSCV_gb_reg2_best_params = gb_GridSearch.best_params_
 
 # Change min_samples_leaf
-GSCV_gb_reg2_best_params['min_samples_leaf'] = 3  # Regularized from min_samples_leaf: 5
+GSCV_gb_reg2_best_params['min_samples_leaf'] = 6  # Regularized from min_samples_leaf: 5
 
 # Print updated, regularized parameters
 print("Regularized 2 GSCV Gradient Boosting Parameters", GSCV_gb_reg2_best_params)
@@ -428,7 +428,7 @@ print("Optimized Randomized Search CV Gradient Boosting Best Parameters: ", gb_R
 gb_reg1_RandSearch_best_params = gb_RandSearch.best_params_
 
 # Change tree depth
-gb_reg1_RandSearch_best_params['max_depth'] = 10  # Regularized from 5
+gb_reg1_RandSearch_best_params['max_depth'] = 4  # Regularized from 5
 
 # Print updated, regularized parameters
 print("Regularized 1 RSCV Gradient Boosting Parameters", gb_reg1_RandSearch_best_params)
@@ -507,7 +507,6 @@ print(f"Grid SearchCV Gradient Boosting Regularization 2: RMSE={GSCV_gb_reg2_rms
 print(f"\nRandomized Search CV Gradient Boosting: RMSE={rscv_gb_rmse:.2f}, R2={rscv_gb_r2:.4f}")
 print(f"Randomized Search CV Gradient Boosting Regularization 1: RMSE={rscv_gb_reg1_rmse:.2f}, R2={rscv_gb_reg1_r2:.4f}")
 print(f"Randomized Search CV Gradient Boosting Regularization 2: RMSE={rscv_gb_reg2_rmse:.2f}, R2={rscv_gb_reg2_r2:.4f}")
-
 
 
 print("\n")
